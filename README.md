@@ -76,3 +76,27 @@ B = rref [1 2 3; 4 5 6]
 [   1.0000   0.0000  -1.0000 ]
 [   0.0000   1.0000   2.0000 ]
 Stored in variable: B
+
+CLASS DIAGRAM:
+
+LinearAlgebraCalculator
+Fields: Map variables
+Methods: main, printHelp, printExamples, processInput, isCommand, parseMatrix, executeCommand, saveAndPrintResult, saveResultOnly, printMatrix
+Depends on: MatrixEquations
+
+LinearAlgebraGUI (extends JFrame)
+Fields: JTextArea displayArea, JTextField inputField, Map variables
+Methods: main, processInputAndClear, display, processInput, isCommand, parseMatrix, executeCommand, saveAndPrintResult, saveResultOnly
+Depends on: MatrixEquations, ButtonClickListener
+
+ButtonClickListener (implements ActionListener) [Inner class of LinearAlgebraGUI]
+Fields: String textToAppend
+Methods: actionPerformed
+
+MatrixEquations
+Fields: double EPSILON
+Methods: rref, inverseMatrix, cofactorMatrix, transposeMatrix, adjointMatrix, determinant, rank, nullity, eigenvalues, eigenvectors
+Depends on: MatrixManipulation
+
+MatrixManipulation
+Methods: RowSwitching, MoveToFront, MoveToBack, RowMultiplication, matrixMultiplication, RowAddition, FlipRows, FlipColumns, RemoveRow, RemoveColumn
