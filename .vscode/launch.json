@@ -3,6 +3,41 @@
   "configurations": [
     {
       "type": "java",
+      "name": "LinearAlgebraGUI",
+      "request": "launch",
+      "mainClass": "LinearAlgebraGUI",
+      "projectName": "final-project-HelloGaming12321-2_e85fef33"
+    },
+    {
+      "type": "java",
+      "name": "LinearAlgebraCalculator",
+      "request": "launch",
+      "mainClass": "LinearAlgebraCalculator",
+      "projectName": "final-project-HelloGaming12321-2_e85fef33"
+    },
+    {
+      "type": "java",
+      "name": "LinearAlgebraGUI",
+      "request": "launch",
+      "mainClass": "LinearAlgebraGUI",
+      "projectName": "final-project-HelloGaming12321-2_ece6f682"
+    },
+    {
+      "type": "java",
+      "name": "LinearAlgebraCalculator",
+      "request": "launch",
+      "mainClass": "LinearAlgebraCalculator",
+      "projectName": "final-project-HelloGaming12321-2_ece6f682"
+    },
+    {
+      "type": "java",
+      "name": "App",
+      "request": "launch",
+      "mainClass": "App",
+      "projectName": "final-project-HelloGaming12321-2_ece6f682"
+    },
+    {
+      "type": "java",
       "name": "Run Main",
       "request": "launch",
       "mainClass": "Main",

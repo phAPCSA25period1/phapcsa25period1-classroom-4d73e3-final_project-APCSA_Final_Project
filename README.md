@@ -1,188 +1,102 @@
-# AP Computer Science A – Final Project
-## Software & Systems Development Capstone
+LINEAR ALGEBRA CALCULATOR
 
-Welcome to your **Final Project repository**.
+A Java-based linear algebra calculator that evaluates matrix operations. It provides a Command-Line Interface and a Swing-based Graphical User Interface, utilizing MATLAB-style syntax for matrix input.
 
-This repository will hold:
-- Your complete Java project
-- Your project journal and planning artifacts
-- Your final, working software product
+FEATURES
 
-This is not just an assignment — it is a **capstone software project**.
+Dual Interfaces: Run as a terminal CLI or a desktop GUI.
+Variable Storage: Assign matrices to variables for reuse. The system stores the last output in the ans variable.
+MATLAB-Style Syntax: Parse matrices using standard delimiters.
+Core Operations: Calculate Reduced Row Echelon Form, inverses, determinants, rank, and nullity using row reduction and cofactor expansion algorithms.
 
----
+PREREQUISITES
 
-## 📌 Project Overview (Read Carefully)
+Java Development Kit 8 or higher.
 
-In this project, you will:
-- Design and build a **real piece of software**
-- Solve **one real problem** for **one clearly defined user**
-- Work using **agile development**
-- Show evidence of **professional software practices**
-- Use AI responsibly as a planning and support tool
+COMPILATION AND EXECUTION
 
-You will leave this course with something you can confidently say:
+Compile all Java source files in the directory:
+javac *.java
 
-> “I built this software.”
+Run the CLI version:
+java LinearAlgebraCalculator
 
----
+Run the GUI version:
+java LinearAlgebraGUI
 
-## 🔁 Required Workflow (How You Must Work)
+MATRIX SYNTAX RULES
 
-### ✅ Daily GitHub Commits (Required)
-You are expected to:
-- Make **at least one meaningful commit every class day**
-- Write **descriptive commit messages** that explain:
-  - What you changed
-  - Why you changed it
-  - What goal it supports
+Matrices are entered using standard row and column delimiters. Brackets are optional.
+Columns: Separate elements using spaces or commas.
+Rows: Separate rows using semicolons.
 
-✅ Good commit messages:
-- `Sprint 1: Created Player class and tested constructor`
-- `Sprint 2: Implemented 2D map and verified movement logic`
+Example: [1 2; 3 4] or 1, 2; 3, 4 represents the 2x2 matrix:
+1 2
+3 4
 
-🚫 Poor commit messages:
-- `updates`
-- `stuff`
-- `final version`
+COMMANDS
 
-Your commit history is **evidence of your thinking and progress**.
+rref: Calculate Reduced Row Echelon Form (Output: Matrix)
+inv: Calculate Inverse Matrix (Output: Matrix)
+det: Calculate Determinant (Output: Scalar)
+rank: Calculate Rank (Output: Scalar)
+nullity: Calculate Nullity (Output: Scalar)
+eigval: Calculate Eigenvalues (Output: Array. See Note)
+eigvec: Calculate Eigenvectors (Output: Matrix. See Note)
+examples: Show interactive usage examples (Output: Text)
+help: Reprint the help menu (Output: Text)
+exit / quit: Terminate the program, CLI only (Output: N/A)
 
----
+Note: The eigval and eigvec commands are registered in the parser and UI, but their logic in MatrixEquations.java is currently stubbed out and returns empty arrays. These methods require implementation.
 
-## 🔁 Agile Development & Sprints
+USAGE EXAMPLES
 
-You will complete **4 sprints**.  
-Each sprint includes:
-- Planning
-- Building
-- Testing
-- Feedback and reflection
+Variable Assignment
 
-Each sprint ends with:
-- A sprint grade
-- A sprint reflection
-- Feedback exchanged with peers
+A = [1 2; 3 4]
+[   1.0000   2.0000 ]
+[   3.0000   4.0000 ]
+Stored in variable: A
 
-🚫 You may NOT complete multiple sprints at once.  
-✅ Each sprint grade is **final**.
+Executing Commands
 
----
+inv A
+[  -2.0000   1.0000 ]
+[   1.5000  -0.5000 ]
 
-## 🧪 Testing Expectations
+Using Previous Answers
 
-Testing is required every sprint.
+rref ans
+[   1.0000   0.0000 ]
+[   0.0000   1.0000 ]
 
-✅ Testing may include:
-- Running the program with different inputs
-- Print‑based testing
-- Driver program testing
-- Verifying logic and edge cases
+Inline Assignment and Execution
 
-You should be able to explain:
-- What you tested
-- How you tested it
-- What you discovered or fixed
+B = rref [1 2 3; 4 5 6]
+[   1.0000   0.0000  -1.0000 ]
+[   0.0000   1.0000   2.0000 ]
+Stored in variable: B
 
----
+CLASS DIAGRAM:
 
-## 🗂️ Required Project Components
+LinearAlgebraCalculator
+Fields: Map variables
+Methods: main, printHelp, printExamples, processInput, isCommand, parseMatrix, executeCommand, saveAndPrintResult, saveResultOnly, printMatrix
+Depends on: MatrixEquations
 
-Your final project must include:
+LinearAlgebraGUI (extends JFrame)
+Fields: JTextArea displayArea, JTextField inputField, Map variables
+Methods: main, processInputAndClear, display, processInput, isCommand, parseMatrix, executeCommand, saveAndPrintResult, saveResultOnly
+Depends on: MatrixEquations, ButtonClickListener
 
-- ✅ Multiple interacting Java classes
-- ✅ Encapsulation (`private` fields, appropriate getters/setters)
-- ✅ Arrays and/or ArrayLists
-- ✅ A purposeful **2D array**
-- ✅ A working driver program (`main`)
-- ✅ A class diagram matching your final code
-- ✅ Clear documentation
-- ✅ A program that runs and works
+ButtonClickListener (implements ActionListener) [Inner class of LinearAlgebraGUI]
+Fields: String textToAppend
+Methods: actionPerformed
 
-Inheritance and interfaces are optional but encouraged.
+MatrixEquations
+Fields: double EPSILON
+Methods: rref, inverseMatrix, cofactorMatrix, transposeMatrix, adjointMatrix, determinant, rank, nullity, eigenvalues, eigenvectors
+Depends on: MatrixManipulation
 
----
-
-## 🤖 Using AI (Allowed, With Responsibility)
-
-You may use AI to:
-- Organize ideas
-- Plan sprints
-- Debug code
-- Suggest design improvements
-
-You must:
-- Document how you used AI
-- Review and evaluate AI suggestions
-- Understand and explain your final code
-
-AI should act like:
-> A junior developer you supervise — not something that builds the project for you.
-
----
-
-## 📘 Project Journal
-
-All planning, work logs, testing notes, and reflections live in **your project journal**.
-
-If it happened during this project, it should be documented there.
-
----
-
-## ✅ Final Submission Expectations
-
-By the end of the project:
-- Your program should run reliably
-- Your technical requirements should be met
-- Your code should be readable and organized
-- Your repository should look **professional**
-
----
-
-# ✨ Final Step: README Update (Very Important)
-
-When your project is complete, you must **rewrite this README**  
-so it reflects **your software**, not the assignment.
-
-Your final README should include:
-
----
-
-## 🔹 Project Title
-
-## 🔹 What This Software Does
-Explain your project in plain language.
-
-## 🔹 Who It’s For
-Describe the user and the problem being solved.
-
-## 🔹 How to Run the Program
-Clear steps so someone else can run your project.
-
-## 🔹 Technical Overview
-Brief description of:
-- Main classes
-- Key data structures
-- Program logic
-
-## 🔹 Class Diagram
-Include or link your final class diagram.
-
-## 🔹 Known Limitations / Future Improvements
-What works well, and what you would improve with more time.
-
----
-
-## 🎯 Final Reminder
-
-This repository represents **you as a developer**.
-
-Take pride in:
-- Your process
-- Your commits
-- Your code
-- Your documentation
-
-Build something real.  
-Build it thoughtfully.  
-Build it well.
+MatrixManipulation
+Methods: RowSwitching, MoveToFront, MoveToBack, RowMultiplication, matrixMultiplication, RowAddition, FlipRows, FlipColumns, RemoveRow, RemoveColumn
